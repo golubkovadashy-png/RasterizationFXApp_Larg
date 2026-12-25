@@ -5,6 +5,7 @@ import com.cgvsu.rasterization.LagrangeCurve;
 import com.cgvsu.rasterization.PixelDrawer;
 import com.cgvsu.rasterization.Rasterization;
 
+import javafx.beans.binding.Bindings;
 import javafx.fxml.FXML;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
@@ -28,6 +29,8 @@ public class RasterizationController {
     @FXML
     private void initialize() {
 
+        // Старые примеры растеризации:
+        //
         // PixelDrawer pd =
         //         new FXPixelDrawer(
         //                 canvas.getGraphicsContext2D().getPixelWriter());
@@ -71,6 +74,14 @@ public class RasterizationController {
         });
         */
 
+        canvas.widthProperty().bind(anchorPane.widthProperty());
+
+        canvas.heightProperty().bind(Bindings.max(0, anchorPane.heightProperty().subtract(36)));
+
+        canvas.widthProperty().addListener((observable, oldValue, newValue) -> redraw());
+
+        canvas.heightProperty().addListener((observable, oldValue, newValue) -> redraw());
+
         canvas.setOnMouseClicked(event -> {
             if (event.getButton() == MouseButton.PRIMARY) {
                 points.add(new LagrangeCurve.Point(
@@ -80,7 +91,11 @@ public class RasterizationController {
                 redraw();
             }
         });
+    }
 
+    @FXML
+    private void clearPoints() {
+        points.clear();
         redraw();
     }
 
@@ -88,10 +103,7 @@ public class RasterizationController {
         GraphicsContext gc = canvas.getGraphicsContext2D();
 
         gc.setFill(Color.WHITE);
-        gc.fillRect(
-                0, 0,
-                canvas.getWidth(),
-                canvas.getHeight());
+        gc.fillRect(0, 0, canvas.getWidth(), canvas.getHeight());
 
         if (points.size() >= 2) {
             LagrangeCurve curve = new LagrangeCurve(points);

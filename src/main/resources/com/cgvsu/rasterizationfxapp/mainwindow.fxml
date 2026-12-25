@@ -2,8 +2,20 @@
 
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.canvas.Canvas?>
+<?import javafx.scene.control.Button?>
 
-<AnchorPane fx:id="anchorPane" xmlns:fx="http://javafx.com/fxml"
-            fx:controller="com.cgvsu.rasterizationfxapp.RasterizationController">
-    <Canvas fx:id="canvas" width="800" height="600" AnchorPane.topAnchor="30.0"/>
+<AnchorPane fx:id="anchorPane"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.cgvsu.rasterizationfxapp.RasterizationController"
+            prefWidth="800" prefHeight="600"
+            minWidth="300" minHeight="100">
+
+    <Canvas fx:id="canvas"
+            width="800" height="564"
+            layoutY="36"
+            managed="false"/>
+
+    <Button text="Очистить"
+            layoutX="8" layoutY="5"
+            onAction="#clearPoints"/>
 </AnchorPane>
